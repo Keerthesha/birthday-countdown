@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mom's Birthday Countdown</title>
+<style>
+body{
+margin:0;font-family:Arial,sans-serif;color:white;text-align:center;
+background:radial-gradient(circle at top,
+#12294b,
+#0f172a,
+#0a0f1c);
+overflow-x:hidden;
+}
+.memories{
+margin-top:12px;
+font-size:0.9rem;
+color:#ffe;
+opacity:0.9;
+line-height:1.4;
+}
+.container{padding:20px}h1{
+font-size:clamp(1.5rem,5vw,2.2rem);
+color:#646045;
+text-shadow:
+0 0 10px #fff,
+0 0 25px #ffd700,
+0 0 45px #ffcc00;
+margin:5px 0;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.05);
+}
+}
+.slideshow{
+width:min(75vw,320px);
+height:min(75vw,320px);
+margin:20px auto;
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+.subtitle{
+font-size:1.3rem;
+margin-bottom:20px;
+color:#ffe;
+}
+.name{
+font-size:clamp(1.4rem,4vw,2.5rem);
+font-weight:bold;
+color:#ffd700;
+text-shadow:0 0 20px gold;
+margin:20px 0;
+}
+.slideshow img{
+position:absolute;width:100%;height:100%;object-fit:contain;
+border-radius:20px;opacity:0;transition:opacity 1s;
+box-shadow:0 0 25px rgba(255,255,255,.5);
+}
+.slideshow img.active{opacity:1}
+.countdown{
+display:flex;
+justify-content:center;
+gap:8px;
+flex-wrap:nowrap;
+margin:10px 0;
+}
+.box{
+background: rgba(255,255,255,0.1);
+border: 1px solid rgba(255,255,255,0.2);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+
+padding:10px 8px;
+border-radius:14px;
+min-width:60px;
+
+box-shadow: 0 0 15px rgba(255,255,255,0.08);
+}
+.num{
+font-size:1.5rem;
+font-weight:bold;
+}
+.balloon{position:fixed;bottom:-100px;font-size:40px;animation:float 12s linear infinite}
+@keyframes float{
+from{transform:translateY(0)}
+to{transform:translateY(-120vh)}
+}
+#birthday{display:none}
+button{padding:10px 20px;border:none;border-radius:10px;font-size:1rem}
+</style>
+</head>
+<body>
+<div class="container">
+<h1 id="title">🚀🔥 THE BIG DAY IS ARRIVING 🔥🚀</h1>
+<br>
+<p class="subtitle" id="subtitle">
+✨A special day is getting closer...✨
+</p>
+<br>
+<div class="slideshow">
+<img src="friend1.jpg" class="active">
+<img src="friend2.jpg">
+<img src="friend3.jpg">
+<img src="friend4.jpg">
+<img src="friend5.jpg">
+<img src="friend6.jpg">
+</div>
+<h2 class="name">👑 MOM 👑</h2>
+<div id="countdown" class="countdown">
+<div class="box"><div class="num" id="days"></div>Days</div>
+<div class="box"><div class="num" id="hours"></div>Hours</div>
+<div class="box"><div class="num" id="minutes"></div>Minutes</div>
+<div class="box"><div class="num" id="seconds"></div>Seconds</div>
+</div><br>
+<button onclick="document.getElementById('birthdayMusic').play()">
+🎵 Play Birthday Beats
+</button><br><br>
+<div class="memories" id="memories">
+✨ Another year of memories, laughter & madness ✨
+</div>
+<p id="birthday" style="font-size:2rem">
+Wish you a wonderful year ahead, filled with joy💓, good luck🍀, and victories🌟 in all your endeavors! 
+Wishing you a heartfelt❣️🫂 and peaceful year ahead, overflowing with love💖, laughter😂, and cherished moments🌈.
+May this year be packed with happiness😚 . God bless you!🙌</p>
+</div>
+
+<script>
+const imgs=document.querySelectorAll('.slideshow img');
+let i=0;
+setInterval(()=>{
+imgs[i].classList.remove('active');
+i=(i+1)%imgs.length;
+imgs[i].classList.add('active');
+},3000);
+
+for(let b=0;b<25;b++){
+const e=document.createElement('div');
+e.className='balloon';
+e.textContent='🎈';
+e.style.left=Math.random()*100+'vw';
+e.style.animationDuration=(8+Math.random()*8)+'s';
+document.body.appendChild(e);
+}
+
+const target=new Date("2026-06-15T00:00:00").getTime();
+
+function update(){
+const now=new Date().getTime();
+const diff=target-now;
+// const debug=true;
+if(diff<=0 ){
+document.getElementById('title').innerHTML='🎉HAPPY BIRTHDAY AMMA🎉';
+document.getElementById('countdown').style.display='none';
+
+document.getElementById('memories').style.display='none';
+
+document.getElementById('subtitle').style.display='none';
+document.getElementById('birthday').style.display='block';
+document.body.style.background='linear-gradient(135deg,#ff512f,#dd2476)';
+return;
+}
+
+document.getElementById('days').textContent=Math.floor(diff/(1000*60*60*24));
+document.getElementById('hours').textContent=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+document.getElementById('minutes').textContent=Math.floor((diff%(1000*60*60))/(1000*60));
+document.getElementById('seconds').textContent=Math.floor((diff%(1000*60))/1000);
+}
+setInterval(update,1000);
+update();
+</script>
+<!-- your content above -->
+
+<audio id="birthdayMusic">
+  <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+<div id="stars"></div>
+</body>
+</html>
